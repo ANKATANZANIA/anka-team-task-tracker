@@ -1,0 +1,720 @@
+
+<!-- saved from url=(0067)file:///C:/Users/HomePC/Downloads/ANKA%20TEAM%20TASK%20TRACKER.html -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+  #ttt { font-family:'Inter',sans-serif; background:#0D0F14; color:#ECEEF2; padding:0; border-radius:16px; border:1px solid #22262F; overflow:hidden; }
+  #ttt * { box-sizing:border-box; }
+  #ttt h1 { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; margin:0; letter-spacing:0.2px; }
+  #ttt .eyebrow-input { font-family:'JetBrains Mono',monospace; font-size:10.5px; color:#D9A63C; letter-spacing:1.8px; text-transform:uppercase; background:transparent; border:none; padding:0; width:100%; }
+  #ttt .title-input { font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:22px; background:transparent; border:none; padding:0; color:#ECEEF2; width:100%; }
+  #ttt .eyebrow-input:focus, #ttt .title-input:focus { outline:none; border-bottom:1px dashed #D9A63C; }
+  #ttt input, #ttt select, #ttt button, #ttt textarea { font-family:'Inter',sans-serif; font-size:13px; border-radius:8px; border:1px solid #2A2F3A; background:#171B24; color:#ECEEF2; padding:9px 11px; }
+  #ttt input:focus, #ttt select:focus, #ttt textarea:focus { outline:none; border-color:#D9A63C; }
+  #ttt ::placeholder { color:#6B7280; }
+  #ttt button { cursor:pointer; background:#1B202B; transition:background .15s, transform .1s; border:1px solid #2A2F3A; color:#ECEEF2; }
+  #ttt button:hover { background:#252B38; }
+  #ttt button:active { transform:scale(0.97); }
+  #ttt button.primary { background:#D9A63C; color:#1A1200; font-weight:600; border:none; }
+  #ttt button.primary:hover { background:#E8B750; }
+  #ttt button:disabled { opacity:0.4; cursor:not-allowed; }
+  #ttt input:disabled, #ttt input[readonly] { opacity:0.5; cursor:not-allowed; }
+  #ttt .panel { background:#12151C; border:1px solid #22262F; border-radius:12px; padding:16px 18px; }
+  #ttt .card { background:#171B24; border:1px solid #22262F; border-radius:9px; padding:10px 11px; margin-bottom:8px; transition:border-color .15s; }
+  #ttt .card:hover { border-color:#D9A63C; }
+  #ttt .tab { padding:8px 14px; border-radius:8px 8px 0 0; cursor:pointer; font-size:13px; border:1px solid transparent; white-space:nowrap; display:flex; align-items:center; gap:6px; }
+  #ttt .tab.active { background:#12151C; border-color:#22262F; border-bottom-color:#12151C; color:#ECEEF2; font-weight:600; }
+  #ttt .tab:not(.active) { color:#8A93A6; }
+  #ttt .tab:not(.active):hover { background:#171B24; }
+  #ttt .tab .x { font-size:11px; color:#6B7280; padding:0 2px; }
+  #ttt .tab .x:hover { color:#E0685A; }
+  #ttt .lock-btn { font-size:11px; padding:6px 10px; display:flex; align-items:center; gap:6px; }
+  #ttt-print-report { font-family:'Inter',sans-serif; color:#111; background:#fff; }
+  #ttt-print-report h2 { font-family:'Space Grotesk',sans-serif; margin:0 0 2px; }
+  #ttt-print-report table { width:100%; border-collapse:collapse; margin:10px 0 22px; font-size:12px; }
+  #ttt-print-report th, #ttt-print-report td { border:1px solid #ccc; padding:6px 8px; text-align:left; vertical-align:top; }
+  #ttt-print-report th { background:#f0f0f0; }
+  @media print {
+    body * { visibility:hidden; }
+    #ttt-print-report, #ttt-print-report * { visibility:visible; }
+    #ttt-print-report { display:block !important; position:absolute; left:0; top:0; width:100%; }
+  }
+</style>
+
+</head><body><div id="ttt">
+  <div style="background:#0D0F14; padding:22px 28px 0; border-bottom:1px solid #22262F;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:12px; padding-bottom:16px;">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="background:#FFFFFF; border-radius:8px; padding:5px 10px; display:flex; align-items:center; flex:none;">
+          <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAIBAQIBAQICAgICAgICAwUDAwMDAwYEBAMFBwYHBwcGBwcICQsJCAgKCAcHCg0KCgsMDAwMBwkODw0MDgsMDAz/2wBDAQICAgMDAwYDAwYMCAcIDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAz/wAARCAB+AMYDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9/KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigArm/i78YfCvwC+HWqeLvGviDSfC3hjRYxLe6nqVytvb24ZgigsxA3M7KiqMszMqqCSAdrW9bsvDOi3mpald2un6dp8D3N1dXMqxQ20SKWeR3YhVVVBJYkAAEmv5iv+C8H/BVE/wDBR39poad4WvLj/hVHgFpbLQFI8savOTifUWHUCTAWNW5EaKSEd3WiN5SUIq7ZFSahFyZ/Tromt2XiXRrTUdOu7a/0/UIUubW6tpVlhuYnUMkiOpIZWUgggkEEEVar+b7/AIIe/wDBd7Vf2CtYsvhn8T7m+1z4MX82yzuhma78GyOcmSJeTJZsxy8I5jyXjH3kk/Shv+DhDSPFGi6prvg/4bTeIfC1tca3Hp+oz65JZtqcWnRhxMI/sbhEm6qGfcqlSRklRni61PDO1V2v6lYe9aN4I/RmivK/2If2kpv2wf2TPAfxOuNDj8NS+NtKj1Q6Yl79tWyDk4TzvLj38Ac7F69K9UrQYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUV8Lf8Fyv+Cof/AAwd+z5N4c8HXUUnxY8bW72+lKrZbRLYgrJqDgdCvSMEjc5zyI2FJu22rE2krydkfEn/AAcqf8FiW1q41L9m/wCGepMlrA5i8eapbvgzEcjS42B4XOTMe5CoON4b4k/4Iuf8ErdS/wCCm37RMkGoC60/4a+D9lz4j1FFI89jzFYxN/z0kwSxH3UBPUrnwr4DfsoeOP2uPj1oXgnwxDPq/ijxdelPNnJYJuO6W5mbqEQbnZj6epFf1W/sCfsR+FP+Cff7MegfDfwpEHi06PztRv2UCbVr1wPOuZMd2IwB/Cqqvaul0nQpuM/jlv5Lt8jhhNYiopr4Vsfh9/wU1/4NyPGP7Ouo3/iX4Tx3PibwyWaX+yJG3XVuvXEEh/1gH9x8P6Fq/MfVtLvfD+pXNhfW95YXlm5jntp0aGWFh1VkOCp9iK/tI+IOsw+HfA+rX9xbxXcVnaySmCT7kxCkhDwepwOh61/MH8Wv23Ph3+2L4l1fR/j34Lj0TXrS/uLbT/H3g+0WK8tUWV1QXdp92eMAAHac4HAB5rwI43EYOt7GzrQ3a+1FXt/2918/U9OvhaNaHtE1Tle3k3a/y6eR+9v/AARH1FtV/wCCT/wLmeUTN/wjMSFgQfuu6449MY/CvqevwM/4JJf8FBfEn/BKDUovDPjTW7T4kfss+Kb4Gw8Z6GXuofB11Jj95LHgywROSPNgkA2EGSIsd6SfuP46+KNtonwduvF2iy2Ot2ZsEvrGeCcSW13HIFMcqyJkPGVYMCpww6HnNd316hKnKvGXuq7fdW1d1voTTozuqTXvaL7zrKK/nqX/AIOxv2jk8USWDeDPgmyfbvsyuNH1QFV83Zz/AMTDBOOc8D2ruP2x/wDg54/aB/Z+/ab8aeDdD8J/ByfSPDt8LW1kv9J1KW5ZfKR8uyX6KxJY9FXgVtCalUjSW8lden9MhySjKb2i7P1P3dor58/Zk/bf0/xN/wAE4vBnx3+K2reGvCFnqfhq21zXbyPfbadZvIANsayPI/zOyoibndmZVXczAH8tPip/wdW/Fr4v/G2x8Mfs+/B7w9dxapetY6Ta+Ibe61TVtaLMBERDazwJAxGSyb5Qufv4BNaxg2+VbkSqxik31P3Ooryv9jq6+Mmp/BXT7745r4DtfHN8PPn0/wAJ2VxBZ6YpHEDPNcTmaQfxOpVcnABA3H1SpNAor8xv+C2n/BfDUP8AgnZ8V9H+HXw10vwt4m8aRxwah4gXVhLLBplu53JARFJGVmkjwwJJ2JIrFTkZ+2v2Fv21PCH7f/7Neg/ErwZMfsOqKYb2ykcNPpF4gHnWsuP40JHPRlZWHDClF8y5ltewrq9j1+iiimMKKKKACiiigAooooAKKKyvHHjPTvh14P1LXdWnW203Sbd7q4kP8KKMnHqT0A7kilKSinKWyGlfRHCftiftZeGP2KvgNq3jzxVIzWljiG0s42Cz6ndOD5dvHnjc20knsqs3av5sP2hfjX4g/ak+Mmu+OPF1w+p6/wCIbjfIoywhU/LFBCvUIg2qq+wHU17j/wAFQP29fEf7f/x2a/S11Wz8FeHjJa+HtMMMm1FOA9y4xgyyYzn+6FHavoT/AIIRf8Ey5fjL4/i+L/jnS5I/Cnhe5xoVjdwlf7VvkP8Ar2VhzFCemRhnx2UivUy1UYU3i5vW3ur1/wA/wXzPnsylVxFZYWmtFu+n9I+uv+CIX/BMaH9jX4SHxx4p06OP4keNLZHlSRcyaLZHDJaj0duGk98L/DX3hRRXBVqyqTc5bs9ujRjSgoR2RyPx5Uv8HPEeBnFk5/Lmv5Q/H3w1t5/GmtyAKQ2o3B6f9NWr+sL42SCL4ReJGYEj+zphx7oRX8tfiizkufGGqxLHLuk1KZR8h7zMPSoyhQ/tWbn/AM+1/wClM5M6lL6nBR/mf5I7L4mfsF/Gf9g/U1160t9RtdL1G0SR9Q09DNZ3UEiBvLuYWBUoQcESKVPY19O/8E9P+Cu2n/A34Ha38LfGmmX2l+GdUUHS30sefpmjyF90vlwsTJbxOfmMSM0YYsVRNzCv278PfDnSvFfwf0HStb0+11GFNKt4HWVMniJQcHqPwr4W/bU/4IA+Dvi5Jeaz8P5j4Y1mYmQxRKPImb/aj4U/Vdp+tebiL2nTxcOaMk05QVpJPuuvqr+h2U6UoWqYaVpKzSk7q/k+nzP5/pvhi0njYTRgssupCRWHQgz5B/KvRv8AgpF4DuNQ/bj+Jk43FZdVBHp/qYxXtv7Qv7C/xH/ZT8XQweKfDtybKK6jA1G1jaS2I3j73G6M+zAfU1m/tz2SXP7W/j5/JMhbUeoQkH90lelhqmDrZjReGmmlBrfs46PszyqlXFU8HP20Wpcy0t66+a8z5x+Nfxx+JXxs8B+D/CfiPXdRuvC3w/0+HTtC0VXdLKyVE2+aIuhmYdZD8xHA4r99/wDggJ/wTP8AhD+zR+zxo3xQ8N67o3xJ8c+MLFWvPE0GGj0wMql7C3Q8wbCdsgYCUsCHxgKPFPGP/BIXQv2rv+CZnwk8b+G7OLTfHlj4YgkuLraf9Oj2grHMoHKr83zY3KCOoBFfG/7F37WfxM/4JP8A7Ql6LayvDYSzLH4k8K3bFbXVIx0kRgCElxkxzKD6EMpZTrQr0avPhkvZ1I68r+0u6f59mayVWjKNar70Wt10fmv60P6Ra+Rf+Cxf/BUjSP8AgmL+zY+qwR2+q/ELxQJbLwrpMjfK8wX5rqYdfIh3IWA5dmRARuLL33hr/gpb8I/Fn7I2ofGmz8QhvCmk2vnX1q6qmp2dx0FlJAW4uWfCKudrkqysyEOfwJ/an8ZfEP8A4K6/tu/2wNHubvXvEkyaT4e0KFnki0mzQsYoNzAABQXlkkIClmlbaoIUZ06Tqz9mnbu+yOvEYpUoqVrt7I+ePgr+zZ8XP+CknxY8a63p0d54l11I5/EHiLWb4kRtM7FlV3xgSSv8iL/ICvU/+CQ3/BTzxB/wSn/ajlk1eHVZvh/rtwuneM9B2nzoCjFRdxxn/l4hJPHG5dykjII+yfgv/wAEeP25/wBmnwrqWgfD/wASWHhLR9Zl+0X1rp+t26pdSbdu5yYiW+UYHPHavnz9s/8A4In/ALR3ww8Ma98UfiLp9jrqgpNqt9Z3y3dyQcL5siIq9BgMw56nmohiOSu4SkvY2VlZ3T9WrW+ZkoS9mpcr9pdtvSzX33uf0jfDr4iaH8XPAej+KPDWp2mteH9ftI77T762fdFdQyKGR1PuD0PI6EA1tV+D3/BvZ/wU01H9lfxfafBD4gX07/DvxHd48O3tzu2+HL6V/wDUlm+7azMc+iSHPAZq/eGtalPklY6aNVVI8yCiiiszUKKKKACiiigAqHUNOt9Ws3t7qCG5t5Mb45UDo2DkZB4PIqaik1fRgYy/Drw+vTQtGHbiyj/+JrWt7aO0gWKKNIo0GFRFCqo9ABT6KErbAFFFFMCK9sodRtJLe4ijngmUpJHIoZHU9QQeCKwrT4QeE7C5SaHwv4eimQ7lkTToQ6n1B25zXRUVLhFvma1DyAAKAAMAUUUVQFHWfC+meIgv9oadY32wEL9ogSXAPUfMDWS3wc8IvJvbwt4cZzzuOmwk/ntrpKKj2UL81lcd2R2tpFZWyQwxRwwxjaiIoVVHoAOAKwbr4Q+E764aafwx4fmlbq8mnQsT+JWuiopyhGXxK4jnH+D/AISkhWNvC/h4xoMBP7Oh2gemNuO9WtA+HPh/wpdmfS9C0fTp2G0y21nHE5HplQDWzRSVOCfMkrjuwqvquk2uu2Elre21veWsuN8M0YkjfByMqeDyAfwqxRVNX0YjnrT4ReE9PuVmg8MeHoJkOVePTYVZT7ELmuhoooSS2AKKKKYBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=" alt="Company logo" style="height:34px; width:auto; object-fit:contain; display:block;">
+        </div>
+        <div>
+          <input class="eyebrow-input" id="ttt-eyebrow" value="signal board">
+          <input class="title-input" id="ttt-title-input" value="Team task progression">
+        </div>
+      </div>
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div style="font-family:&#39;JetBrains Mono&#39;,monospace; font-size:11px; color:#9AA3AF;" id="ttt-clock">11:34:51 AM</div>
+        <button class="lock-btn" id="ttt-print-btn" type="button">🖨 Print report</button>
+        <button class="lock-btn" id="ttt-lock-btn" type="button">🔓 Editing on — tap to lock</button>
+      </div>
+    </div>
+    <div id="ttt-tabs" style="display:flex; gap:4px; align-items:center; overflow-x:auto;"><div class="tab active" style="box-shadow: rgb(201, 162, 39) 0px 2px 0px inset;"><span style="width: 7px; height: 7px; border-radius: 50%; background: rgb(201, 162, 39); display: inline-block; flex: 0 0 auto;"></span><span contenteditable="true" spellcheck="false" style="outline: none;">JULY</span></div><div class="tab" style="color: rgb(217, 166, 60); font-weight: 600;">+ New list</div></div>
+  </div>
+
+  <div style="padding:22px 28px 28px;">
+    <div class="panel" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <p class="eyebrow-input" style="margin:0; color:#D9A63C; font-family:&#39;JetBrains Mono&#39;,monospace; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase;">deadline timeline</p>
+        <span style="font-family:&#39;JetBrains Mono&#39;,monospace; font-size:11px; color:#9AA3AF;" id="ttt-timeline-range">Jul 4 – Jul 19</span>
+      </div>
+      <canvas id="ttt-timeline" height="110" style="width:100%; display:block;" width="1154"></canvas>
+      <div style="display:flex; gap:16px; margin-top:10px; font-size:11px; color:#6B7280; flex-wrap:wrap;">
+        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#6B7280;margin-right:5px;"></span>To do</span>
+        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#3E6FE0;margin-right:5px;"></span>In progress</span>
+        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#1E9E82;margin-right:5px;"></span>Done</span>
+        <span><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#D6403E;margin-right:5px;"></span>Overdue</span>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns: 2fr 1fr; gap:20px; align-items:start;">
+      <div>
+        <form id="ttt-form" style="display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap;">
+          <input id="ttt-name" placeholder="Task name" style="flex:2; min-width:140px;" required="">
+          <input id="ttt-owner" placeholder="Owner" style="flex:1; min-width:100px;">
+          <input id="ttt-deadline" type="date" style="flex:1; min-width:130px;">
+          <select id="ttt-status" style="flex:1; min-width:110px;">
+            <option value="todo">To do</option>
+            <option value="progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+          <button type="submit" class="primary">Add task</button>
+        </form>
+        <p id="ttt-viewonly-note" style="font-size: 11px; color: rgb(217, 166, 60); margin: -10px 0px 14px; display: none;">View-only mode — tap "View only" in the top right and enter the PIN to make changes.</p>
+
+        <div id="ttt-board" style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;"><div class="panel" style="min-height: 120px;"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 600; color: rgb(107, 114, 128);"><span style="width:8px;height:8px;border-radius:50%;background:#6B7280;display:inline-block;"></span>To do <span style="color:#9AA3AF; font-weight:400; font-family:&#39;JetBrains Mono&#39;,monospace;">(0)</span></div><p style="font-size: 12px; color: rgb(84, 91, 107); margin: 0px;">Nothing here</p></div><div class="panel" style="min-height: 120px;"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 600; color: rgb(62, 111, 224);"><span style="width:8px;height:8px;border-radius:50%;background:#3E6FE0;display:inline-block;"></span>In progress <span style="color:#9AA3AF; font-weight:400; font-family:&#39;JetBrains Mono&#39;,monospace;">(8)</span></div><div class="card" style="border-left: 3px solid rgb(30, 158, 130);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(30, 158, 130); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">D</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(30, 158, 130);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(30, 158, 130); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">D</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(30, 158, 130);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(30, 158, 130); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">D</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(30, 158, 130);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(30, 158, 130); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">M</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(30, 158, 130);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(30, 158, 130); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">M</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(30, 158, 130);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(30, 158, 130); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">M</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(146, 86, 168);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(146, 86, 168); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">A</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div><div class="card" style="border-left: 3px solid rgb(146, 86, 168);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(146, 86, 168); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">A</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(201, 162, 39);">Jul 18 · 2 days left</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(201, 162, 39); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ Done</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div></div><div class="panel" style="min-height: 120px;"><div style="display: flex; align-items: center; gap: 6px; margin-bottom: 10px; font-size: 12px; font-weight: 600; color: rgb(30, 158, 130);"><span style="width:8px;height:8px;border-radius:50%;background:#1E9E82;display:inline-block;"></span>Done <span style="color:#9AA3AF; font-weight:400; font-family:&#39;JetBrains Mono&#39;,monospace;">(1)</span></div><div class="card" style="border-left: 3px solid rgb(154, 163, 175);"><div style="display: flex; align-items: center; gap: 7px; margin: 0px 0px 4px;"><span style="width: 18px; height: 18px; border-radius: 50%; background: rgb(154, 163, 175); color: rgb(255, 255, 255); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;">?</span><input style="font-size: 13px; margin: 0px; font-weight: 600; color: rgb(236, 238, 242); flex: 1 1 0%; min-width: 0px; padding: 2px 6px; width: 100%;"></div><input placeholder="Owner" style="font-size: 11px; color: rgb(107, 114, 128); margin: 0px 0px 6px; padding: 3px 6px; width: calc(100% - 25px);"><div style="display: flex; align-items: center; gap: 6px; margin: 0px 0px 8px; padding-left: 25px;"><span style="font-size: 11px; font-family: &quot;JetBrains Mono&quot;, monospace; color: rgb(154, 163, 175);">Due Jul 6</span><input type="date" title="Edit deadline" style="font-size: 10px; padding: 2px 4px; width: 110px; color: rgb(154, 163, 175); border-color: rgb(42, 47, 58);"></div><div style="padding-left: 25px; margin: 0px 0px 8px;"><textarea placeholder="Why is this still pending or ongoing?" rows="2" style="width: 100%; font-size: 11.5px; font-family: Inter, sans-serif; resize: vertical; padding: 6px 8px;"></textarea></div><div style="display: flex; gap: 4px; flex-wrap: wrap; padding-left: 25px;"><button style="font-size: 10px; padding: 4px 6px;">→ To do</button><button style="font-size: 10px; padding: 4px 6px;">→ In progress</button><button style="font-size: 10px; padding: 4px 6px; color: rgb(214, 64, 62); border-color: rgb(58, 34, 38);">Remove</button></div></div></div></div>
+      </div>
+
+      <div>
+        <div class="panel" id="ttt-progress-panel" style="margin-bottom:14px; border-top:3px solid #C9A227;">
+          <p style="margin:0 0 10px; color:#D9A63C; font-family:&#39;JetBrains Mono&#39;,monospace; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase;">overall progress</p>
+          <svg id="ttt-ring" width="120" height="120" viewBox="0 0 120 120" style="display:block; margin:0 auto;"><circle cx="60" cy="60" r="50" fill="none" stroke="#22262F" stroke-width="10"></circle><circle cx="60" cy="60" r="50" fill="none" stroke="#C9A227" stroke-width="10" stroke-dasharray="314.1592653589793" stroke-dashoffset="279.25268031909275" stroke-linecap="round" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .4s ease;"></circle></svg>
+          <p style="text-align:center; font-family:&#39;Space Grotesk&#39;,sans-serif; font-size:26px; font-weight:700; margin:8px 0 0; color:#ECEEF2;" id="ttt-pct">11%</p>
+          <p style="text-align:center; font-size:12px; color:#6B7280; margin:2px 0 0;" id="ttt-count-label">9 tasks</p>
+        </div>
+        <div class="panel" style="margin-bottom:14px;">
+          <p style="margin:0 0 10px; color:#D9A63C; font-family:&#39;JetBrains Mono&#39;,monospace; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase;">by status</p>
+          <div id="ttt-legend" style="display:flex; flex-direction:column; gap:8px; font-size:13px;"><div style="display: flex; align-items: center; justify-content: space-between;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:#6B7280;display:inline-block;"></span>To do</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#6B7280;">0 · 0%</span></div><div style="display: flex; align-items: center; justify-content: space-between;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:#3E6FE0;display:inline-block;"></span>In progress</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#6B7280;">8 · 89%</span></div><div style="display: flex; align-items: center; justify-content: space-between;"><span style="display:flex; align-items:center; gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:#1E9E82;display:inline-block;"></span>Done</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#6B7280;">1 · 11%</span></div></div>
+        </div>
+        <div class="panel">
+          <p style="margin:0 0 10px; color:#D9A63C; font-family:&#39;JetBrains Mono&#39;,monospace; font-size:10.5px; letter-spacing:1.8px; text-transform:uppercase;">next due</p>
+          <div id="ttt-upcoming" style="display:flex; flex-direction:column; gap:8px; font-size:12px; max-height:260px; overflow-y:auto; padding-right:4px;"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">DR KIHEMBA CASE</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">SER BUSINESS LICENSE RENEWAL</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">SIA (NGO)</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">CEO WORK &amp; RES PERMIT APPLICATION</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">DORMANT COMPANIES</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">TISEZA</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">SER TAX CLEARNCE</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px;"><span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">EMPLOYEE NSSF REGISTRATION</span><span style="font-family:&#39;JetBrains Mono&#39;,monospace; color:#C9A227; white-space:nowrap;">Jul 18</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <p style="font-size:11px; color:#545B6B; margin-top:18px;">Shared with your team · anyone using this board sees the same lists in real time.</p>
+  </div>
+  <div id="ttt-print-report" style="display:none;"><div style="display:flex; align-items:center; gap:14px; border-bottom:2px solid #16222E; padding-bottom:12px; margin-bottom:14px;"><img src="data:image/jpeg;base64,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" style="height:46px; width:auto;"><div><div style="font-family:&#39;Space Grotesk&#39;,sans-serif; font-weight:700; font-size:16px; color:#16222E;">ANKA Architecture and Engineering Limited</div><div style="font-size:12px; color:#555;">MANAGEMENT ACTION TRACKER · generated Jul 16, 2026, 9:03 AM</div></div></div><h3 style="margin:0 0 6px;">Overall progress</h3><svg width="460" height="96" viewBox="0 0 460 96" xmlns="http://www.w3.org/2000/svg"><text x="0" y="15.399999999999999" font-size="11" font-family="Inter,sans-serif" fill="#333">To do</text><rect x="90" y="0" width="2" height="22" rx="4" fill="#6B7280"></rect><text x="100" y="15.399999999999999" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">0 (0%)</text><text x="0" y="47.4" font-size="11" font-family="Inter,sans-serif" fill="#333">In progress</text><rect x="90" y="32" width="320" height="22" rx="4" fill="#3E6FE0"></rect><text x="418" y="47.4" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">8 (89%)</text><text x="0" y="79.4" font-size="11" font-family="Inter,sans-serif" fill="#333">Done</text><rect x="90" y="64" width="40" height="22" rx="4" fill="#1E9E82"></rect><text x="138" y="79.4" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">1 (11%)</text></svg><h3 style="margin:22px 0 4px;">JULY (9 tasks)</h3><div style="margin-bottom:8px;"><svg width="460" height="96" viewBox="0 0 460 96" xmlns="http://www.w3.org/2000/svg"><text x="0" y="15.399999999999999" font-size="11" font-family="Inter,sans-serif" fill="#333">To do</text><rect x="90" y="0" width="2" height="22" rx="4" fill="#6B7280"></rect><text x="100" y="15.399999999999999" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">0 (0%)</text><text x="0" y="47.4" font-size="11" font-family="Inter,sans-serif" fill="#333">In progress</text><rect x="90" y="32" width="320" height="22" rx="4" fill="#3E6FE0"></rect><text x="418" y="47.4" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">8 (89%)</text><text x="0" y="79.4" font-size="11" font-family="Inter,sans-serif" fill="#333">Done</text><rect x="90" y="64" width="40" height="22" rx="4" fill="#1E9E82"></rect><text x="138" y="79.4" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">1 (11%)</text></svg></div><table><thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Deadline</th><th>Remarks</th></tr></thead><tbody><tr><td>ANKA CRB REGISTRATION_BLDG &amp; ELECTRICAL</td><td>Unassigned</td><td>Done</td><td>Jul 6</td><td>—</td></tr><tr><td>DR KIHEMBA CASE</td><td>DENICE</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>SER BUSINESS LICENSE RENEWAL</td><td>DENICE</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>SIA (NGO)</td><td>DENICE</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>CEO WORK &amp; RES PERMIT APPLICATION</td><td>MARION</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>DORMANT COMPANIES</td><td>MARION</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>TISEZA</td><td>MARION</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>SER TAX CLEARNCE</td><td>ANGELA</td><td>In progress</td><td>Jul 18</td><td>—</td></tr><tr><td>EMPLOYEE NSSF REGISTRATION</td><td>ANGELA</td><td>In progress</td><td>Jul 18</td><td>—</td></tr></tbody></table></div>
+</div>
+
+<script>
+(function(){
+  const COLORS = { todo:'#6B7280', progress:'#3E6FE0', done:'#1E9E82' };
+  const LABELS = { todo:'To do', progress:'In progress', done:'Done' };
+  const OVERDUE = '#D6403E';
+  const DUE_SOON = '#C9A227';
+  const META_KEY = 'ttt-meta-v3';
+  const DATA_KEY = 'ttt-data-v3';
+  const DAY = 86400000;
+  const PALETTE = ['#C9A227','#2F8FD1','#1E9E82','#9256A8','#E0685A','#3E6FE0','#D18A2E'];
+
+  function colorFor(str){
+    if (!str) return '#9AA3AF';
+    let h = 0;
+    for (let i=0;i<str.length;i++) h = str.charCodeAt(i) + ((h<<5)-h);
+    return PALETTE[Math.abs(h) % PALETTE.length];
+  }
+
+  let meta = { eyebrow:'signal board', title:'Team task progression', boards:[{id:'b1', name:'Main list', color:PALETTE[0]}], activeBoardId:'b1' };
+  let data = { b1: [] };
+  let loaded = false;
+  let suppressPollUntil = 0;
+  let isEditing = false; // session-only; not persisted or synced
+
+  function requestEdit(){
+    if (!meta.pin){
+      const p1 = prompt('Set a PIN so only you can edit this tracker (others will see view-only):');
+      if (!p1) return;
+      meta.pin = p1;
+      isEditing = true;
+      saveMeta();
+      render();
+      return;
+    }
+    const entered = prompt('Enter the edit PIN:');
+    if (entered === null) return;
+    if (entered === meta.pin){
+      isEditing = true;
+      render();
+    } else {
+      alert('Incorrect PIN.');
+    }
+  }
+
+  function lockEdit(){
+    isEditing = false;
+    render();
+  }
+
+  function syncFormLock(){
+    const form = document.getElementById('ttt-form');
+    const note = document.getElementById('ttt-viewonly-note');
+    form.querySelectorAll('input, select, button').forEach(el => { el.disabled = !isEditing; });
+    note.style.display = isEditing ? 'none' : 'block';
+  }
+
+  function renderLockButton(){
+    const btn = document.getElementById('ttt-lock-btn');
+    if (isEditing){
+      btn.textContent = '🔓 Editing on — tap to lock';
+      btn.onclick = lockEdit;
+    } else {
+      btn.textContent = '🔒 View only — tap to unlock';
+      btn.onclick = requestEdit;
+    }
+  }
+
+  const board = document.getElementById('ttt-board');
+  const legend = document.getElementById('ttt-legend');
+  const upcoming = document.getElementById('ttt-upcoming');
+  const ring = document.getElementById('ttt-ring');
+  const pct = document.getElementById('ttt-pct');
+  const countLabel = document.getElementById('ttt-count-label');
+  const clock = document.getElementById('ttt-clock');
+  const timelineRange = document.getElementById('ttt-timeline-range');
+  const tabsEl = document.getElementById('ttt-tabs');
+  const eyebrowInput = document.getElementById('ttt-eyebrow');
+  const titleInput = document.getElementById('ttt-title-input');
+
+  function tick(){
+    clock.textContent = new Date().toLocaleTimeString([], {hour:'2-digit', minute:'2-digit', second:'2-digit'});
+  }
+  tick(); setInterval(tick, 1000);
+
+  function currentTasks(){
+    if (!data[meta.activeBoardId]) data[meta.activeBoardId] = [];
+    return data[meta.activeBoardId];
+  }
+
+  function fmtDate(iso){
+    if (!iso) return null;
+    const d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString([], {month:'short', day:'numeric'});
+  }
+
+  function daysUntil(iso){
+    if (!iso) return null;
+    const today = new Date(); today.setHours(0,0,0,0);
+    const d = new Date(iso + 'T00:00:00');
+    return Math.round((d - today) / DAY);
+  }
+
+  function deadlineColor(t){
+    if (!t.deadline) return '#9AA3AF';
+    const du = daysUntil(t.deadline);
+    if (t.status === 'done') return '#9AA3AF';
+    if (du < 0) return OVERDUE;
+    if (du <= 2) return DUE_SOON;
+    return '#6B7280';
+  }
+
+  function deadlineLabel(t){
+    if (!t.deadline) return 'No deadline';
+    const du = daysUntil(t.deadline);
+    const d = fmtDate(t.deadline);
+    if (t.status === 'done') return 'Due ' + d;
+    if (du < 0) return d + ' &middot; ' + Math.abs(du) + (Math.abs(du)===1?' day overdue':' days overdue');
+    if (du === 0) return d + ' &middot; due today';
+    if (du === 1) return d + ' &middot; due tomorrow';
+    return d + ' &middot; ' + du + ' days left';
+  }
+
+  async function loadMeta(){
+    try {
+      const r = await window.storage.get(META_KEY, true);
+      if (r && r.value) meta = JSON.parse(r.value);
+    } catch(e){ /* keep existing meta on failure */ }
+  }
+
+  async function loadData(){
+    try {
+      const r = await window.storage.get(DATA_KEY, true);
+      if (r && r.value) data = JSON.parse(r.value);
+    } catch(e){ /* keep existing data on failure */ }
+  }
+
+  async function loadAll(){
+    if (Date.now() < suppressPollUntil) return;
+    await loadMeta();
+    await loadData();
+    if (!data[meta.activeBoardId]) data[meta.activeBoardId] = [];
+    loaded = true;
+    render();
+  }
+
+  async function saveMeta(){
+    try { await window.storage.set(META_KEY, JSON.stringify(meta), true); } catch(e){ console.error('meta save failed', e); }
+    suppressPollUntil = Date.now() + 3000;
+  }
+
+  async function saveData(){
+    try { await window.storage.set(DATA_KEY, JSON.stringify(data), true); } catch(e){ console.error('data save failed', e); }
+    suppressPollUntil = Date.now() + 3000;
+  }
+
+  function addTask(name, owner, deadline, status){
+    const list = currentTasks();
+    list.push({ id:'t'+Date.now()+Math.random().toString(36).slice(2,6), name, owner, deadline, status, createdAt:Date.now(), updatedAt:Date.now() });
+    render();
+    saveData();
+  }
+
+  function setStatus(id, status){
+    const t = currentTasks().find(x => x.id === id);
+    if (t){ t.status = status; t.updatedAt = Date.now(); render(); saveData(); }
+  }
+
+  function removeTask(id){
+    data[meta.activeBoardId] = currentTasks().filter(x => x.id !== id);
+    render(); saveData();
+  }
+
+  function addBoard(){
+    const name = 'List ' + (meta.boards.length + 1);
+    const id = 'b' + Date.now();
+    const color = PALETTE[meta.boards.length % PALETTE.length];
+    meta.boards.push({ id, name, color });
+    meta.activeBoardId = id;
+    data[id] = [];
+    render(); saveMeta(); saveData();
+  }
+
+  function switchBoard(id){
+    meta.activeBoardId = id;
+    render(); saveMeta();
+  }
+
+  function deleteBoard(id){
+    if (meta.boards.length <= 1) return;
+    meta.boards = meta.boards.filter(b => b.id !== id);
+    delete data[id];
+    if (meta.activeBoardId === id) meta.activeBoardId = meta.boards[0].id;
+    render(); saveMeta(); saveData();
+  }
+
+  function renameBoard(id, name){
+    const b = meta.boards.find(x => x.id === id);
+    if (b){ b.name = name; saveMeta(); }
+  }
+
+  function renderTabs(){
+    tabsEl.innerHTML = '';
+    meta.boards.forEach(b => {
+      const boardColor = b.color || PALETTE[0];
+      const tab = document.createElement('div');
+      tab.className = 'tab' + (b.id === meta.activeBoardId ? ' active' : '');
+      if (b.id === meta.activeBoardId) tab.style.boxShadow = 'inset 0 2px 0 ' + boardColor;
+      const dot = document.createElement('span');
+      dot.style.cssText = 'width:7px;height:7px;border-radius:50%;background:'+boardColor+';display:inline-block;flex:none;';
+      tab.appendChild(dot);
+      const label = document.createElement('span');
+      label.contentEditable = isEditing;
+      label.spellcheck = false;
+      label.textContent = b.name;
+      label.style.outline = 'none';
+      label.onclick = (e) => { e.stopPropagation(); };
+      label.onblur = () => { if (isEditing) renameBoard(b.id, label.textContent.trim() || b.name); };
+      tab.appendChild(label);
+      if (meta.boards.length > 1 && isEditing){
+        const x = document.createElement('span');
+        x.className = 'x';
+        x.textContent = '✕';
+        x.onclick = (e) => { e.stopPropagation(); deleteBoard(b.id); };
+        tab.appendChild(x);
+      }
+      tab.onclick = () => switchBoard(b.id);
+      tabsEl.appendChild(tab);
+    });
+    if (isEditing){
+      const addTab = document.createElement('div');
+      addTab.className = 'tab';
+      addTab.style.color = '#D9A63C';
+      addTab.style.fontWeight = '600';
+      addTab.textContent = '+ New list';
+      addTab.onclick = addBoard;
+      tabsEl.appendChild(addTab);
+    }
+  }
+
+  function renderColumn(status){
+    const items = currentTasks().filter(t => t.status === status);
+    const col = document.createElement('div');
+    col.className = 'panel';
+    col.style.minHeight = '120px';
+    const head = document.createElement('div');
+    head.style.cssText = 'display:flex; align-items:center; gap:6px; margin-bottom:10px; font-size:12px; font-weight:600; color:'+COLORS[status]+';';
+    head.innerHTML = '<span style="width:8px;height:8px;border-radius:50%;background:'+COLORS[status]+';display:inline-block;"></span>'+LABELS[status]+' <span style="color:#9AA3AF; font-weight:400; font-family:\'JetBrains Mono\',monospace;">('+items.length+')</span>';
+    col.appendChild(head);
+    if (items.length === 0){
+      const empty = document.createElement('p');
+      empty.style.cssText = 'font-size:12px; color:#545B6B; margin:0;';
+      empty.textContent = 'Nothing here';
+      col.appendChild(empty);
+    }
+    items.sort((a,b)=>{
+      const da = a.deadline ? new Date(a.deadline) : new Date(8640000000000000);
+      const db = b.deadline ? new Date(b.deadline) : new Date(8640000000000000);
+      return da - db;
+    }).forEach(t => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.style.borderLeft = '3px solid ' + colorFor(t.owner);
+      const nameRow = document.createElement('div');
+      nameRow.style.cssText = 'display:flex; align-items:center; gap:7px; margin:0 0 4px;';
+      const avatar = document.createElement('span');
+      avatar.style.cssText = 'width:18px; height:18px; border-radius:50%; background:'+colorFor(t.owner)+'; color:#fff; font-size:10px; font-weight:700; display:flex; align-items:center; justify-content:center; flex:none;';
+      avatar.textContent = (t.owner ? t.owner.trim().charAt(0) : '?').toUpperCase();
+      const name = document.createElement(isEditing ? 'input' : 'p');
+      name.style.cssText = 'font-size:13px; margin:0; font-weight:600; color:#ECEEF2; flex:1; min-width:0;';
+      if (isEditing){
+        name.value = t.name;
+        name.style.cssText += ' padding:2px 6px; width:100%;';
+        name.onblur = () => {
+          if (!isEditing) return;
+          const v = name.value.trim();
+          if (v){ t.name = v; t.updatedAt = Date.now(); saveData(); }
+          render();
+        };
+      } else {
+        name.textContent = t.name;
+      }
+      nameRow.appendChild(avatar); nameRow.appendChild(name);
+      const meta2 = document.createElement(isEditing ? 'input' : 'p');
+      meta2.style.cssText = 'font-size:11px; color:#6B7280; margin:0 0 6px; padding-left:25px;';
+      if (isEditing){
+        meta2.value = t.owner || '';
+        meta2.placeholder = 'Owner';
+        meta2.style.cssText += ' padding:3px 6px; width:calc(100% - 25px);';
+        meta2.onblur = () => {
+          if (!isEditing) return;
+          t.owner = meta2.value.trim() || null;
+          t.updatedAt = Date.now();
+          render(); saveData();
+        };
+      } else {
+        meta2.textContent = t.owner ? t.owner : 'Unassigned';
+      }
+      const dlRow = document.createElement('div');
+      dlRow.style.cssText = 'display:flex; align-items:center; gap:6px; margin:0 0 8px; padding-left:25px;';
+      const dlTag = document.createElement('span');
+      dlTag.style.cssText = 'font-size:11px; font-family:\'JetBrains Mono\',monospace; color:'+deadlineColor(t)+';';
+      dlTag.innerHTML = deadlineLabel(t);
+      const dlEdit = document.createElement('input');
+      dlEdit.type = 'date';
+      dlEdit.value = t.deadline || '';
+      dlEdit.title = isEditing ? 'Edit deadline' : 'Unlock editing to change';
+      dlEdit.disabled = !isEditing;
+      dlEdit.style.cssText = 'font-size:10px; padding:2px 4px; width:110px; color:'+deadlineColor(t)+'; border-color:#2A2F3A;';
+      dlEdit.onchange = () => {
+        if (!isEditing) return;
+        t.deadline = dlEdit.value || null;
+        t.updatedAt = Date.now();
+        render(); saveData();
+      };
+      dlRow.appendChild(dlTag); dlRow.appendChild(dlEdit);
+
+      const remarksWrap = document.createElement('div');
+      remarksWrap.style.cssText = 'padding-left:25px; margin:0 0 8px;';
+      if (isEditing){
+        const remarksBox = document.createElement('textarea');
+        remarksBox.value = t.remarks || '';
+        remarksBox.placeholder = 'Why is this still pending or ongoing?';
+        remarksBox.rows = 2;
+        remarksBox.style.cssText = 'width:100%; font-size:11.5px; font-family:\'Inter\',sans-serif; resize:vertical; padding:6px 8px;';
+        remarksBox.onblur = () => {
+          if (!isEditing) return;
+          t.remarks = remarksBox.value.trim() || null;
+          t.updatedAt = Date.now();
+          saveData();
+        };
+        remarksWrap.appendChild(remarksBox);
+      } else if (t.remarks){
+        const remarksNote = document.createElement('p');
+        remarksNote.style.cssText = 'font-size:11.5px; color:#B4B9C4; font-style:italic; margin:0; background:#1B202B; border:1px solid #262C38; border-radius:6px; padding:6px 8px;';
+        remarksNote.textContent = t.remarks;
+        remarksWrap.appendChild(remarksNote);
+      }
+
+      const controls = document.createElement('div');
+      controls.style.cssText = 'display:flex; gap:4px; flex-wrap:wrap; padding-left:25px;';
+      if (isEditing){
+        ['todo','progress','done'].filter(s => s !== status).forEach(s => {
+          const b = document.createElement('button');
+          b.textContent = '→ ' + LABELS[s];
+          b.style.cssText = 'font-size:10px; padding:4px 6px;';
+          b.onclick = () => setStatus(t.id, s);
+          controls.appendChild(b);
+        });
+        const del = document.createElement('button');
+        del.textContent = 'Remove';
+        del.style.cssText = 'font-size:10px; padding:4px 6px; color:#D6403E; border-color:#3A2226;';
+        del.onclick = () => removeTask(t.id);
+        controls.appendChild(del);
+      }
+      card.appendChild(nameRow); card.appendChild(meta2); card.appendChild(dlRow);
+      card.appendChild(remarksWrap);
+      if (isEditing) card.appendChild(controls);
+      col.appendChild(card);
+    });
+    return col;
+  }
+
+  function renderRing(doneRatio){
+    const r = 50, c = 2*Math.PI*r;
+    const activeBoard = meta.boards.find(b => b.id === meta.activeBoardId);
+    const ringColor = (activeBoard && activeBoard.color) || PALETTE[0];
+    ring.innerHTML =
+      '<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="#22262F" stroke-width="10"/>' +
+      '<circle cx="60" cy="60" r="'+r+'" fill="none" stroke="'+ringColor+'" stroke-width="10" ' +
+        'stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-doneRatio))+'" stroke-linecap="round" ' +
+        'transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .4s ease;"/>';
+  }
+
+  function renderLegend(counts, total){
+    legend.innerHTML = '';
+    ['todo','progress','done'].forEach(s => {
+      const n = counts[s] || 0;
+      const p = total ? Math.round(100*n/total) : 0;
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; align-items:center; justify-content:space-between;';
+      row.innerHTML = '<span style="display:flex; align-items:center; gap:6px;"><span style="width:9px;height:9px;border-radius:2px;background:'+COLORS[s]+';display:inline-block;"></span>'+LABELS[s]+'</span>' +
+                       '<span style="font-family:\'JetBrains Mono\',monospace; color:#6B7280;">'+n+' &middot; '+p+'%</span>';
+      legend.appendChild(row);
+    });
+  }
+
+  function renderUpcoming(){
+    upcoming.innerHTML = '';
+    const withDeadlines = currentTasks().filter(t => t.deadline && t.status !== 'done')
+      .sort((a,b) => new Date(a.deadline) - new Date(b.deadline));
+    if (withDeadlines.length === 0){
+      const p = document.createElement('p');
+      p.style.cssText = 'font-size:12px; color:#545B6B; margin:0;';
+      p.textContent = 'Nothing scheduled';
+      upcoming.appendChild(p);
+      return;
+    }
+    withDeadlines.forEach(t => {
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px;';
+      row.innerHTML = '<span style="color:#ECEEF2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">'+t.name+'</span>' +
+        '<span style="font-family:\'JetBrains Mono\',monospace; color:'+deadlineColor(t)+'; white-space:nowrap;">'+fmtDate(t.deadline)+'</span>';
+      upcoming.appendChild(row);
+    });
+  }
+
+  function renderTimeline(){
+    const canvas = document.getElementById('ttt-timeline');
+    const ctx = canvas.getContext('2d');
+    const w = canvas.clientWidth || 600, h = 110;
+    canvas.width = w; canvas.height = h;
+    ctx.clearRect(0,0,w,h);
+
+    const withDeadlines = currentTasks().filter(t => t.deadline);
+    const today = new Date(); today.setHours(0,0,0,0);
+
+    if (withDeadlines.length === 0){
+      ctx.fillStyle = '#B3B9C2';
+      ctx.font = '11px JetBrains Mono';
+      ctx.fillText('add a deadline to see tasks plotted here', 8, h/2);
+      timelineRange.textContent = '';
+      return;
+    }
+
+    let minD = new Date(Math.min(today, ...withDeadlines.map(t => new Date(t.deadline))));
+    let maxD = new Date(Math.max(today, ...withDeadlines.map(t => new Date(t.deadline))));
+    minD = new Date(minD.getTime() - DAY*1.5);
+    maxD = new Date(maxD.getTime() + DAY*1.5);
+    const span = maxD - minD;
+
+    const padL = 8, padR = 8;
+    const usableW = w - padL - padR;
+    const axisY = h - 28;
+
+    function xFor(date){
+      return padL + ((date - minD) / span) * usableW;
+    }
+
+    ctx.strokeStyle = '#E2E6EB';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, axisY); ctx.lineTo(w-padR, axisY); ctx.stroke();
+
+    const todayX = xFor(today);
+    ctx.strokeStyle = '#C9A227';
+    ctx.setLineDash([3,3]);
+    ctx.beginPath(); ctx.moveTo(todayX, 8); ctx.lineTo(todayX, axisY); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#9AA3AF';
+    ctx.font = '10px JetBrains Mono';
+    ctx.fillText('today', todayX - 12, h - 8);
+
+    const rows = {};
+    withDeadlines.forEach(t => {
+      const x = Math.round(xFor(new Date(t.deadline)));
+      rows[x] = rows[x] || [];
+      rows[x].push(t);
+    });
+
+    withDeadlines.forEach(t => {
+      const x = xFor(new Date(t.deadline));
+      const stack = rows[Math.round(x)];
+      const idx = stack.indexOf(t);
+      const y = axisY - 14 - idx * 13;
+      const color = t.status === 'done' ? COLORS.done : (daysUntil(t.deadline) < 0 ? OVERDUE : COLORS[t.status]);
+      ctx.beginPath();
+      ctx.arc(x, Math.max(y, 10), 4, 0, Math.PI*2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.strokeStyle = '#12151C';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    });
+
+    timelineRange.textContent = fmtDate(minD.toISOString().slice(0,10)) + ' \u2013 ' + fmtDate(maxD.toISOString().slice(0,10));
+  }
+
+  function render(){
+    renderLockButton();
+    syncFormLock();
+    renderTabs();
+    const activeBoard = meta.boards.find(b => b.id === meta.activeBoardId);
+    const progressPanel = document.getElementById('ttt-progress-panel');
+    if (progressPanel && activeBoard) progressPanel.style.borderTop = '3px solid ' + (activeBoard.color || PALETTE[0]);
+    board.innerHTML = '';
+    ['todo','progress','done'].forEach(s => board.appendChild(renderColumn(s)));
+
+    const counts = { todo:0, progress:0, done:0 };
+    currentTasks().forEach(t => counts[t.status] = (counts[t.status]||0)+1);
+    const total = currentTasks().length;
+    const ratio = total ? counts.done/total : 0;
+
+    renderRing(ratio);
+    pct.textContent = Math.round(ratio*100) + '%';
+    countLabel.textContent = total + (total===1 ? ' task' : ' tasks');
+    renderLegend(counts, total);
+    renderUpcoming();
+    renderTimeline();
+
+    if (document.activeElement !== eyebrowInput) eyebrowInput.value = meta.eyebrow;
+    if (document.activeElement !== titleInput) titleInput.value = meta.title;
+    eyebrowInput.disabled = !isEditing;
+    titleInput.disabled = !isEditing;
+  }
+
+  function statusBarChartSVG(counts, total){
+    const w = 460, barH = 22, gap = 10, labelW = 90;
+    const order = ['todo','progress','done'];
+    const maxCount = Math.max(1, ...order.map(s => counts[s]||0));
+    let bars = '';
+    order.forEach((s, i) => {
+      const n = counts[s] || 0;
+      const pct = total ? Math.round(100*n/total) : 0;
+      const barW = Math.round((n / maxCount) * (w - labelW - 50));
+      const y = i * (barH + gap);
+      bars += '<text x="0" y="'+(y+barH*0.7)+'" font-size="11" font-family="Inter,sans-serif" fill="#333">'+LABELS[s]+'</text>';
+      bars += '<rect x="'+labelW+'" y="'+y+'" width="'+Math.max(barW,2)+'" height="'+barH+'" rx="4" fill="'+COLORS[s]+'"/>';
+      bars += '<text x="'+(labelW + Math.max(barW,2) + 8)+'" y="'+(y+barH*0.7)+'" font-size="11" font-family="JetBrains Mono,monospace" fill="#333">'+n+' ('+pct+'%)</text>';
+    });
+    const h = order.length * (barH + gap);
+    return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+bars+'</svg>';
+  }
+
+  function buildPrintReport(){
+    const report = document.getElementById('ttt-print-report');
+    const now = new Date().toLocaleString([], {dateStyle:'medium', timeStyle:'short'});
+    const logoSrc = document.querySelector('#ttt img') ? document.querySelector('#ttt img').src : '';
+
+    const overall = { todo:0, progress:0, done:0 };
+    let overallTotal = 0;
+    meta.boards.forEach(b => (data[b.id]||[]).forEach(t => { overall[t.status]++; overallTotal++; }));
+
+    let html = '<div style="display:flex; align-items:center; gap:14px; border-bottom:2px solid #16222E; padding-bottom:12px; margin-bottom:14px;">';
+    if (logoSrc) html += '<img src="'+logoSrc+'" style="height:46px; width:auto;" />';
+    html += '<div><div style="font-family:\'Space Grotesk\',sans-serif; font-weight:700; font-size:16px; color:#16222E;">ANKA Architecture and Engineering Limited</div>' +
+            '<div style="font-size:12px; color:#555;">' + (meta.title || 'Team task progression') + ' &middot; generated ' + now + '</div></div>';
+    html += '</div>';
+
+    html += '<h3 style="margin:0 0 6px;">Overall progress</h3>';
+    html += statusBarChartSVG(overall, overallTotal);
+
+    meta.boards.forEach(b => {
+      const list = data[b.id] || [];
+      const counts = { todo:0, progress:0, done:0 };
+      list.forEach(t => counts[t.status]++);
+      html += '<h3 style="margin:22px 0 4px;">' + b.name + ' (' + list.length + (list.length===1?' task':' tasks') + ')</h3>';
+      if (list.length === 0){
+        html += '<p style="color:#777; font-size:12px;">No tasks in this list.</p>';
+        return;
+      }
+      html += '<div style="margin-bottom:8px;">' + statusBarChartSVG(counts, list.length) + '</div>';
+      html += '<table><thead><tr><th>Task</th><th>Owner</th><th>Status</th><th>Deadline</th><th>Remarks</th></tr></thead><tbody>';
+      list.slice().sort((a,c)=>{
+        const da = a.deadline ? new Date(a.deadline) : new Date(8640000000000000);
+        const dc = c.deadline ? new Date(c.deadline) : new Date(8640000000000000);
+        return da - dc;
+      }).forEach(t => {
+        html += '<tr>' +
+          '<td>' + (t.name||'') + '</td>' +
+          '<td>' + (t.owner||'Unassigned') + '</td>' +
+          '<td>' + LABELS[t.status] + '</td>' +
+          '<td>' + (t.deadline ? fmtDate(t.deadline) : '—') + '</td>' +
+          '<td>' + (t.remarks ? t.remarks : '—') + '</td>' +
+          '</tr>';
+      });
+      html += '</tbody></table>';
+    });
+    report.innerHTML = html;
+  }
+
+  document.getElementById('ttt-print-btn').addEventListener('click', function(){
+    buildPrintReport();
+    setTimeout(() => window.print(), 50);
+  });
+
+  document.getElementById('ttt-form').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (!isEditing) return;
+    const name = document.getElementById('ttt-name').value.trim();
+    const owner = document.getElementById('ttt-owner').value.trim();
+    const deadline = document.getElementById('ttt-deadline').value;
+    const status = document.getElementById('ttt-status').value;
+    if (!name) return;
+    addTask(name, owner, deadline || null, status);
+    document.getElementById('ttt-name').value = '';
+    document.getElementById('ttt-owner').value = '';
+    document.getElementById('ttt-deadline').value = '';
+    document.getElementById('ttt-status').value = 'todo';
+    document.getElementById('ttt-name').focus();
+  });
+
+  eyebrowInput.addEventListener('input', () => { if (isEditing) meta.eyebrow = eyebrowInput.value; });
+  eyebrowInput.addEventListener('blur', () => { if (isEditing) saveMeta(); });
+  titleInput.addEventListener('input', () => { if (isEditing) meta.title = titleInput.value; });
+  titleInput.addEventListener('blur', () => { if (isEditing) saveMeta(); });
+
+  render();
+  loadAll();
+  setInterval(loadAll, 4000);
+})();
+</script>
+</body></html>
